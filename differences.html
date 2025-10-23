@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="differences.css">
+
+</head>
+
+<body class="nav">
+    <nav class="navbar navbar-expand bg-body-secondary fixed-top w-100"
+        style="background: rgb(155, 148, 148); margin: 0; padding: 0;">
+
+        <div class="w-100 px-3">
+            <a class="navbar-brand active" href="index.html">JavaScript Assignment</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" style="background: green;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="history.html"> History of Js</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="differences.html">Differences</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="myself.html">Myself</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="center">
+        <table>
+            <caption>Differences Between var, let, and const</caption><br /><br /><br />
+            <tr>
+                <th>FEATURES</th>
+                <th>VAR</th>
+                <th>LET</th>
+                <th>CONST</th>
+            </tr>
+
+            <tr>
+                <td><strong>Scope</strong></td>
+                <td><strong>Function-scoped:</strong> Variables declared with var are visible throughout the entire
+                    function
+                    where they are defined, even outside blocks like if or for.</td>
+                <td><strong>Block-scoped:</strong> Variables declared with let are only accessible inside the block { }
+                    where they are declared.</td>
+                <td><strong>Block-scoped:</strong> Like let, constants are only accessible inside the block where they
+                    are
+                    defined.</td>
+            </tr>
+
+            <tr>
+                <td><strong>Re-declaration</strong></td>
+                <td>You can declare the same variable name multiple times in the same scope. This can cause accidental
+                    overwriting of values.</td>
+                <td>You cannot declare the same variable name more than once in the same block, which helps prevent
+                    errors.
+                </td>
+                <td>You also cannot re-declare a constant in the same block — the name must be unique.</td>
+            </tr>
+
+            <tr>
+                <td><strong>Re-assignment</strong></td>
+                <td>The value of a var variable can be changed at any time after it’s declared.</td>
+                <td>let variables can also be updated after being declared.</td>
+                <td>const variables cannot be re-assigned after the initial value is set. However, if the constant is an
+                    object or array, its contents can still be modified.</td>
+            </tr>
+
+            <tr>
+                <td><strong>Hoisting</strong></td>
+                <td>var variables are hoisted to the top of their scope and initialized as undefined, meaning you can
+                    use
+                    them before declaration (not recommended).</td>
+                <td>let variables are hoisted but not initialized. Accessing them before declaration causes a
+                    ReferenceError
+                    (Temporal Dead Zone).</td>
+                <td>const behaves like let — hoisted but not initialized. You must declare and assign it before use.
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>Global Object Property</strong></td>
+                <td>When declared globally, var creates a property on the global object (e.g., window.varName in
+                    browsers).
+                </td>
+                <td>let does not create a property on the global object when declared globally.</td>
+                <td>const also does not create a global object property.</td>
+            </tr>
+
+            <tr>
+                <td><strong>Typical Use</strong></td>
+                <td>Mainly used in older JavaScript code. Avoid using var in modern projects because it can cause
+                    scope-related bugs.</td>
+                <td>Use let for variables that need to change value during execution, like counters or loop variables.
+                </td>
+                <td>Use const for values that should never change, such as configuration settings or fixed data
+                    references.
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
