@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <style>
+        .joshua:hover {
+            color: rgb(11, 56, 255);
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 24px;
+
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #322b2b;
+            height: 100vh;
+            padding-top: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sc {
+            background-color: #4d5f75;
+            /* square color */
+            width: 500px;
+            height: 400px;
+            padding: 20px;
+            margin-right: 10px;
+            border-radius: 8px;
+            text-align: center;
+            color: rgb(209, 14, 14);
+        }
+
+        input {
+            width: 80%;
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            text-align: center;
+            margin-top: 10px;
+            justify-content: center;
+        }
+
+        button {
+            margin-top: 15px;
+            font-size: 20px;
+            padding: 8px;
+            width: 190px;
+            border: none;
+            border-radius: 4px;
+            background-color: #ffffff;
+            color: rgb(209, 14, 14);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-add {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-sub {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-mul {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-div {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .btn-add:hover,
+        .btn-sub:hover,
+        .btn-mul:hover,
+        .btn-div:hover {
+            opacity: 0.85;
+        }
+
+
+        #result {
+            margin-top: 15px;
+            font-size: 14px;
+            color: black;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-secondary fixed-top" style="background: rgb(28, 152, 152);">
+
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand active" href="index.html">JavaScript Assignment</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" style="background: green;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="history.html"> History of Js</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="differences.html">Differences</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle joshua" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Calculators
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item joshua" href="simplecalculator.html">Simple Calculator</a></li>
+                            <li><a class="dropdown-item joshua" href="retirementage.html">Retirement Age Calculator</a>
+                            </li>
+                            <li><a class="dropdown-item joshua" href="investmentcalc.html">Investment Calculator</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sc">
+        <h1>Simple Calculator</h1>
+
+        <input type="number" id="num1" placeholder="First number"> <br><br>
+        <input type="number" id="num2" placeholder="Second number"> <br><br>
+
+        <button class="btn-add" onclick="calculate('+')">+</button>
+        <button class="btn-sub" onclick="calculate('-')">-</button>
+        <button class="btn-mul" onclick="calculate('*')">*</button>
+        <button class="btn-div" onclick="calculate('/')">/</button>
+
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function calculate(operator) {
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+            let result;
+
+            if (operator === "+") result = num1 + num2;
+            else if (operator === "-") result = num1 - num2;
+            else if (operator === "*") result = num1 * num2;
+            else if (operator === "/") {
+                result = num1 / num2;
+            }
+
+            document.getElementById("result").innerText = "Result: " + result;
+        }
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
