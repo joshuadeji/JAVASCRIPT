@@ -18,7 +18,7 @@
 
         body {
             font-family: Arial, sans-serif;
-            background-color: #322b2b;
+            background-color: #00A6FB;
             height: 100vh;
             padding-top: 70px;
             display: flex;
@@ -27,15 +27,15 @@
         }
 
         .sc {
-            background-color: #4d5f75;
+            background-color: #051923;
             /* square color */
             width: 500px;
-            height: 400px;
+            height: 350px;
             padding: 20px;
             margin-right: 10px;
             border-radius: 8px;
             text-align: center;
-            color: rgb(209, 14, 14);
+            color: rgb(255, 255, 255);
         }
 
         input {
@@ -52,47 +52,28 @@
             margin-top: 15px;
             font-size: 20px;
             padding: 8px;
-            width: 190px;
+            width: 50px;
             border: none;
             border-radius: 4px;
             background-color: #ffffff;
-            color: rgb(209, 14, 14);
+            color: rgb(227, 227, 227);
             font-weight: bold;
             cursor: pointer;
         }
 
-        .btn-add {
-            background-color: #28a745;
+        .btn {
+            background-color: #003554;
             color: white;
         }
 
-        .btn-sub {
-            background-color: #dc3545;
-            color: white;
-        }
-
-        .btn-mul {
-            background-color: #007bff;
-            color: white;
-        }
-
-        .btn-div {
-            background-color: #ffc107;
-            color: black;
-        }
-
-        .btn-add:hover,
-        .btn-sub:hover,
-        .btn-mul:hover,
-        .btn-div:hover {
+        .btn:hover {
             opacity: 0.85;
         }
 
-
-        #result {
+        .myanswer {
             margin-top: 15px;
             font-size: 14px;
-            color: black;
+            color: rgb(255, 255, 255);
             font-size: 20px;
         }
     </style>
@@ -127,9 +108,10 @@
                             <li><a class="dropdown-item joshua" href="retirementage.html">Retirement Age Calculator</a>
                             </li>
                             <li><a class="dropdown-item joshua" href="investmentcalc.html">Investment Calculator</a>
-                            </li>
-                        </ul>
+                            <li><a class="dropdown-item joshua" href="loancalculator.html">Loan Calculator</a></li>
                     </li>
+                </ul>
+                </li>
                 </ul>
             </div>
         </div>
@@ -138,33 +120,60 @@
     <div class="sc">
         <h1>Simple Calculator</h1>
 
-        <input type="number" id="num1" placeholder="First number"> <br><br>
-        <input type="number" id="num2" placeholder="Second number"> <br><br>
+        <input type="number" id="num1" placeholder="First number"> <br>
+        <span class="mysymbol"></span><br>
+        <input type="number" id="num2" placeholder="Second number"><br>
 
-        <button class="btn-add" onclick="calculate('+')">+</button>
-        <button class="btn-sub" onclick="calculate('-')">-</button>
-        <button class="btn-mul" onclick="calculate('*')">*</button>
-        <button class="btn-div" onclick="calculate('/')">/</button>
+        <button class="btn">+</button>
+        <button class="btn">-</button>
+        <button class="btn">*</button>
+        <button class="btn">/</button><br><br>
 
-
-        <p id="result"></p>
+        <span class="myanswer"></span>
     </div>
 
     <script>
-        function calculate(operator) {
-            let num1 = Number(document.getElementById("num1").value);
-            let num2 = Number(document.getElementById("num2").value);
-            let result;
 
-            if (operator === "+") result = num1 + num2;
-            else if (operator === "-") result = num1 - num2;
-            else if (operator === "*") result = num1 * num2;
-            else if (operator === "/") {
-                result = num1 / num2;
-            }
+        let firstnumber;
+        let secondnumber;
+        let mysymbol;
+        let myanswer;
 
-            document.getElementById("result").innerText = "Result: " + result;
+        let requiredinput = function () {
+            firstnumber = Number(document.querySelector('#num1').value);
+            secondnumber = Number(document.querySelector('#num2').value);
+            mysymbol = document.querySelector('.mysymbol');
+            myanswer = document.querySelector('.myanswer');
         }
+
+        let mybtns = document.querySelectorAll('.btn');
+        mybtns[0].addEventListener('click', () => {
+            requiredinput();
+            let answer = firstnumber + secondnumber;
+            mysymbol.innerHTML = '+';
+            myanswer.innerHTML = `= ${answer}`
+        });
+
+        mybtns[1].addEventListener('click', () => {
+            requiredinput();
+            let answer = firstnumber - secondnumber;
+            mysymbol.innerHTML = '-';
+            myanswer.innerHTML = `= ${answer}`
+        });
+
+        mybtns[2].addEventListener('click', () => {
+            requiredinput();
+            let answer = firstnumber * secondnumber;
+            mysymbol.innerHTML = '*';
+            myanswer.innerHTML = `= ${answer}`
+        });
+
+        mybtns[3].addEventListener('click', () => {
+            requiredinput();
+            let answer = firstnumber / secondnumber;
+            mysymbol.innerHTML = '/';
+            myanswer.innerHTML = `= ${answer}`
+        });
     </script>
 
 

@@ -18,7 +18,7 @@
 
         body {
             font-family: Arial, sans-serif;
-            background-color: #322b2b;
+            background-color: #00A6FB;
             height: 100vh;
             padding-top: 70px;
             display: flex;
@@ -27,7 +27,7 @@
         }
 
         .rac {
-            background-color: #4d5f75;
+            background-color: #051923;
             /* square color */
             width: 400px;
             height: 350px;
@@ -35,7 +35,7 @@
             margin-right: 10px;
             border-radius: 8px;
             text-align: center;
-            color: rgb(209, 14, 14);
+            color: rgb(255, 255, 255);
         }
 
         input {
@@ -54,19 +54,19 @@
             width: 190px;
             border: none;
             border-radius: 4px;
-            background-color: #ffffff;
-            color: rgb(209, 14, 14);
+            background-color: #e6e6e6;
             font-weight: bold;
             cursor: pointer;
         }
 
         button:hover {
-            background-color: #e6e6e6;
+            background-color: #003554;
         }
 
         #result {
             margin-top: 15px;
             font-size: 14px;
+            color: aqua;
         }
     </style>
 </head>
@@ -100,9 +100,10 @@
                             <li><a class="dropdown-item joshua" href="retirementage.html">Retirement Age Calculator</a>
                             </li>
                             <li><a class="dropdown-item joshua" href="investmentcalc.html">Investment Calculator</a>
-                            </li>
-                        </ul>
+                            <li><a class="dropdown-item joshua" href="loancalculator.html">Loan Calculator</a></li>
                     </li>
+                </ul>
+                </li>
                 </ul>
             </div>
         </div>
@@ -133,9 +134,15 @@
                 let yearsLeft = retirementAge - currentAge;
                 let retirementYear = currentYear + yearsLeft;
 
+                let numyearsleft;
+                if (yearsLeft == 1) {
+                    numyearsleft = 'year';
+                } else {
+                    numyearsleft = 'years';
+                }
                 document.getElementById("result").innerText =
                     `You are ${currentAge} years old.
-                     You will retire in ${yearsLeft} years, in the year ${retirementYear}.`;
+                     You will retire in ${yearsLeft} ${numyearsleft}, in the year ${retirementYear}.`;
             }
             else if (currentAge === retirementAge) {
                 document.getElementById("result").innerText =
@@ -143,9 +150,15 @@
                      This is your retirement year.`;
             }
             else {
+                let numyearsleft;
+                if (yearsDifference == 1) {
+                    numyearsleft = 'year';
+                } else {
+                    numyearsleft = 'years';
+                }
                 document.getElementById("result").innerText =
                     `You are ${currentAge} years old.
-                     You should have retired ${yearsDifference} years ago.`;
+                     You should have retired ${yearsDifference} ${numyearsleft} ago.`;
             }
         }
 

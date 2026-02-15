@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <style>
+        .joshua:hover {
+            color: rgb(11, 56, 255);
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 24px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #00A6FB;
+            height: 100vh;
+            padding-top: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .investcalc {
+            background-color: #051923;
+            width: 400px;
+            padding: 20px;
+            margin-right: 10px;
+            border-radius: 8px;
+            text-align: center;
+            color: rgb(255, 255, 255);
+        }
+
+        input,
+        select {
+            width: 90%;
+            padding: 8px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 0px;
+            width: 200px;
+            border: none;
+            border-radius: 5px;
+            background-color: #e6e6e6;
+            font-weight: bold;
+            cursor: pointer;
+            justify-content: center;
+        }
+
+        button:hover {
+            background-color: #003554;
+        }
+
+        .monthlyrepayment {
+            margin-top: 15px;
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-secondary fixed-top" style="background: rgb(28, 152, 152);">
+
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand active" href="index.html">JavaScript Assignment</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" style="background: green;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="history.html"> History of Js</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="differences.html">Differences</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle joshua" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Calculators
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item joshua" href="simplecalculator.html">Simple Calculator</a></li>
+                            <li><a class="dropdown-item joshua" href="retirementage.html">Retirement Age Calculator</a>
+                            </li>
+                            <li><a class="dropdown-item joshua" href="investmentcalc.html">Investment Calculator</a>
+                            </li>
+                            <li><a class="dropdown-item joshua" href="loancalculator.html">Loan Calculator</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="investcalc">
+        <h1>Investment Calculator</h1>
+
+        <input type="number" id="amountinvesting" placeholder="How much do you want to Investing?"><br><br>
+        <p>(Return on Investment)ROI of 15% per month</p>
+
+        <select id="duration">
+            <option value="0">How long are you investing for?</option>
+            <option value="1">1 month</option>
+            <option value="2">2 months</option>
+            <option value="3">3 months</option>
+            <option value="4">4 months</option>
+            <option value="5">5 months</option>
+            <option value="6">6 months</option>
+            <option value="7">7 months</option>
+            <option value="8">8 months</option>
+            <option value="9">9 months</option>
+            <option value="10">10 months</option>
+            <option value="11">11 months</option>
+            <option value="12">12 months</option>
+        </select><br><br>
+
+        <h2 class="monthlyrepayment"></h2><br><br>
+        <button id="calculatebutton">Calculate ROI Amount</button>
+    </div>
+
+    <script>
+        let mybtn = document.querySelector('#calculatebutton');
+
+        mybtn.addEventListener('click', function () {
+
+            let amountinvesting = Number(document.querySelector('#amountinvesting').value);
+            let duration = Number(document.querySelector('#duration').value);
+
+            let yearlyRate = 0.15; // 15% per year
+            let monthlyRate = yearlyRate / 12; // convert to monthly
+
+            let interest = amountinvesting * monthlyRate * duration;
+            let totalroi = amountinvesting + interest;
+            let monthlyrepayment = totalroi / duration;
+
+            let myresult = document.querySelector('.monthlyrepayment');
+            myresult.innerHTML = `
+            Total ROI: ${totalroi} <br>
+            Monthly Payment: ${monthlyrepayment}`;
+        });
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
