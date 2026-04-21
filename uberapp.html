@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Uber App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <style>
+        .joshua:hover {
+            color: rgb(11, 56, 255);
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 24px;
+
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #182a3c;
+            margin: 0;
+            padding-top: 80px 0px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1,
+        h2,
+        h4 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        #bookBtn,
+        #startBtn,
+        #payBtn,
+        #resetBtn {
+            background: green;
+            display: block;
+            margin: 15px auto 0 auto;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-size: 16px;
+            width: 370px;
+        }
+
+        #cancelBtn,
+        #endBtn {
+            background: red;
+            color: white;
+            display: block;
+            margin: 15px auto 0 auto;
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-size: 16px;
+            width: 370px;
+        }
+
+        #timer {
+            font-size: 30px;
+            text-align: center;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        #payment {
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        #result {
+            color: red;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-secondary fixed-top" style="background: rgb(28, 152, 152);">
+
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand active" href="index.html">JavaScript Assignment</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" style="background: green;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="history.html"> History of Js</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="differences.html">Differences</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle joshua" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Calculators
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item joshua" href="simplecalculator.html">Simple Calculator</a></li>
+                            <li><a class="dropdown-item joshua" href="retirementage.html">Retirement Age Calculator</a>
+                            </li>
+                            <li><a class="dropdown-item joshua" href="investmentcalc.html">Investment Calculator</a>
+                            </li>
+                            <li><a class="dropdown-item joshua" href="loancalculator.html">Loan Calculator</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="simplegame.html">Guess The Number</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="primenumber.html">Prime Number</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="formvalidation.html">Form Validation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link joshua" href="initials.html">Name Initial Checker</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle joshua" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Main JS
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item joshua" href="subjectpicker.html">Add and Delete List</a></li>
+                            <li><a class="dropdown-item joshua" href="hotelapp.html">Hotel Booking</a>
+                            </li>
+                            <li><a class="dropdown-item joshua" href="uberapp.html">Uber App</a>
+                            </li>
+                            <li><a class="dropdown-item joshua" href="todolist.html">To-do List</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div id="step1" class="step active">
+        <div class="box">
+            <h1>UBER</h1>
+            <h2>Book a Ride</h2>
+
+            <h4>From</h4>
+            <input type="text" id="from">
+
+            <h4>To</h4>
+            <input type="text" id="to">
+
+            <button id="bookBtn">Book Ride ➡️</button>
+            <p id="result"></p>
+        </div>
+    </div>
+
+
+    <div id="step2" class="step">
+        <div class="box">
+            <p id="confirmText"></p>
+
+            <button id="startBtn">Start Ride</button>
+            <button id="cancelBtn">Cancel</button>
+        </div>
+    </div>
+
+
+    <div id="step3" class="step">
+        <div class="box">
+            <h4>Ride in Progress</h4>
+            <div id="timer">00:00</div>
+
+            <button id="endBtn">End Ride</button>
+        </div>
+    </div>
+
+
+    <div id="step4" class="step">
+        <div class="box">
+            <h3>Receipt</h3>
+
+            <div id="payment"></div>
+
+            <button id="payBtn">Make Payment</button>
+        </div>
+    </div>
+
+
+    <div id="step5" class="step">
+        <div class="box">
+            <h2 style="color: green;">✔ Payment Successful</h2>
+            <p>Thank you for riding with us 🚗</p>
+
+            <button id="resetBtn">Book Another Ride</button>
+        </div>
+    </div>
+
+    <script>
+
+        let bookBtn = document.getElementById("bookBtn");
+        let startBtn = document.getElementById("startBtn");
+        let endBtn = document.getElementById("endBtn");
+        let payBtn = document.getElementById("payBtn");
+        let resetBtn = document.getElementById("resetBtn");
+
+        let result = document.getElementById("result");
+        let confirmText = document.getElementById("confirmText");
+        let timer = document.getElementById("timer");
+        let payment = document.getElementById("payment");
+
+        let step1 = document.getElementById("step1");
+        let step2 = document.getElementById("step2");
+        let step3 = document.getElementById("step3");
+        let step4 = document.getElementById("step4");
+        let step5 = document.getElementById("step5");
+
+
+        let seconds = 0;
+        let interval;
+
+        // from STEP 1 to STEP 2
+        bookBtn.addEventListener("click", function () {
+            let fromloca = document.getElementById("from").value;
+            let toloca = document.getElementById("to").value;
+
+            if (fromloca === "" || toloca === "") {
+                result.innerHTML = "Please enter both locations";
+                return;
+            }
+
+            let onlyLetters = /^[A-Za-z\s]+$/;
+            if (!onlyLetters.test(fromloca) || !onlyLetters.test(toloca)) {
+                result.innerHTML = "Locations must contain only letters (no numbers or symbols)";
+                return;
+            }
+
+            result.innerHTML = "";
+            confirmText.innerHTML =
+                "You are requesting a ride from <b>" + fromloca + "</b> to <b>" + toloca + "</b>";
+
+            step1.classList.remove("active");
+            step2.classList.add("active");
+        });
+
+        // from STEP 2 to STEP 3
+        startBtn.addEventListener("click", function () {
+            step2.classList.remove("active");
+            step3.classList.add("active");
+
+            seconds = 0;
+
+            interval = setInterval(function () {
+                seconds++;
+
+                let mins = Math.floor(seconds / 60);
+                let secs = seconds % 60;
+
+                timer.innerHTML =
+                    String(mins).padStart(2, '0') + ":" + String(secs).padStart(2, '0');
+            }, 1000);
+        });
+
+        // from STEP 3 to STEP 4
+        endBtn.addEventListener("click", function () {
+            clearInterval(interval);
+
+            let baseFare = 500;
+            let timeFare = seconds * 10;
+
+            payment.innerHTML =
+                "<div>Base Fare: ₦" + baseFare.toLocaleString() + "</div>" +
+                "<div>Time Fare: ₦" + timeFare.toLocaleString() + "</div>" +
+                "<hr>" +
+                "<div><strong>Total: ₦" + (baseFare + timeFare).toLocaleString() + "</strong></div>";
+
+            step3.classList.remove("active");
+            step4.classList.add("active");
+        });
+
+        // payment generation
+        payBtn.addEventListener("click", function () {
+            step4.classList.remove("active");
+            step5.classList.add("active");
+        });
+
+        //cancel btn
+        let cancelBtn = document.getElementById("cancelBtn");
+        cancelBtn.addEventListener("click", function () {
+            document.getElementById("from").value = "";
+            document.getElementById("to").value = "";
+
+            result.innerHTML = "";
+            confirmText.innerHTML = "";
+
+            seconds = 0;
+            clearInterval(interval);
+            timer.innerHTML = "00:00";
+
+            step2.classList.remove("active");
+            step3.classList.remove("active");
+            step4.classList.remove("active");
+            step5.classList.remove("active");
+
+            step1.classList.add("active");
+        });
+
+        // RESET btn
+        resetBtn.addEventListener("click", function () {
+            document.getElementById("from").value = "";
+            document.getElementById("to").value = "";
+            result.innerHTML = "";
+            confirmText.innerHTML = "";
+            timer.innerHTML = "00:00";
+            payment.innerHTML = "";
+
+            seconds = 0;
+            clearInterval(interval);
+
+            step5.classList.remove("active");
+            step1.classList.add("active");
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
